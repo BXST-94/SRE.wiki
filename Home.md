@@ -126,11 +126,11 @@ Se trata de dos tablas:
 
 <p align="justify"><b>Bokeh:</b> Gráfica interactiva que muestra la cantidad de reseñas por mes.</p>
 
-<!-- IMAGEN: captura de la gráfica de Bokeh (reseñas por mes) -->
+![Reseñas por mes (Bokeh)](imagenes/bokeh_resenas_por_mes.png)
 
 <p align="justify"><b>PyGWalker:</b> Panel para navegar y explorar los datos sin código arrastrando columnas (rating, votos útiles, categoría, etc.). Funciona en colab.</p>
 
-<!-- IMAGEN: captura del panel de PyGWalker -->
+![Panel de PyGWalker](imagenes/pygwalker.png)
 
 ## 5. Conclusiones
 
