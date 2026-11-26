@@ -116,6 +116,17 @@ Se trata de dos tablas:
 
 <p align="justify">Parecen muy bajos los valores, pero son 97292 posibles productos, y si seleccionas 5 al azar, aciertas aproximadamente 0.005% del tiempo, el modelo acierta unas 150 veces más. Sobre la pequeña muestra de 300 usuarios la diferencia no era significante (Wilcoxon p=0.79, es normal ya que es una pequeña muestra).</p>
 
+**¿Las explicaciones son fieles al modelo?**
+
+<p align="justify">Se midió en 30 usuarios. La primera versión del verificador marcó 19 citas como no literales; al revisarlas, 13 eran un error del propio verificador (cortaba el texto en la primera comilla), 5 citaban el título de la reseña en lugar del cuerpo y solo 1 fue una desviación real del LLM. El verificador se corrigió después de ver los resultados, por eso se muestran las dos cifras.</p>
+
+| Medida (30 usuarios) | Antes de corregir | Después de corregir |
+| --- | --- | --- |
+| Explicación de los 5 productos: citas literales | 230 de 249 (92.4%) | 248 de 249 (99.6%) |
+| Perfil del usuario: elementos sin fallo | 167 de 171 (97.7%) | 170 de 171 (99.4%) |
+
+<p align="justify">También se comprobó que el LLM copia bien los pesos que le entrega el modelo. En los 29 usuarios con explicación completa (sin contar el usuario de desarrollo), los 435 pesos que cita el LLM coincidieron con los calculados por el modelo, y la reseña con más peso siempre se mencionó primero. Esto comprueba que las cifras se copian bien, no que la explicación sea útil.</p>
+
 <p align="justify">En muchos casos, se le da más importancia a la última compra (más que todo). No está conociendo tus gustos en general, sino más bien "te propongo algo parecido a tu última compra".</p>
 
 ### 4.1 Visualizaciones
@@ -136,7 +147,7 @@ Se trata de dos tablas:
 
 <p align="justify">El prototipo hace lo que se propuso. La prueba completa recomienda mejor que lo más vendido (HR@5 - 0.78% vs 0.34%) Y, nos explica nuestras recomendaciones con citas (según las características que suele calificar el usuario) en los 30 usuarios que revisamos, la cantidad de citas fieles en las explicaciones es de 99.6%.</p>
 
-<p align="justify">Las razones salen de una cuenta del modelo, que solo los redacta un LLM, y se comprueban con un tercer programa. Se debe probar si el LLM cumple los pesos computados en el modelo. Ver “Qué sigue”. El verificador tuvo fallos reales y propios, se corrigió después de ver los resultados.</p>
+<p align="justify">Las razones salen de una cuenta del modelo, que solo los redacta un LLM, y se comprueban con un tercer programa. Los pesos que cita el LLM coincidieron con los calculados por el modelo en los 29 usuarios con explicación completa (ver la sección 4, pruebas). El verificador tuvo fallos reales y propios, se corrigió después de ver los resultados.</p>
 
 ### Limitaciones
 
@@ -155,7 +166,6 @@ Se trata de dos tablas:
 ### Cuáles son los siguientes pasos
 
 - intentar con mayor muestra hacer a mano revisión de unos 30 casos para saber si la explicación no es solo literal sino útil.
-- comprobar que el peso que menciona el LLM coincida con los calculados por el modelo
 
 ## 6. Bibliografía
 
